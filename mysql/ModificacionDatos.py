@@ -60,29 +60,144 @@ try:
 
     # Ejercicio B-4
 
-    sql = """
-        UPDATE empleados
-        SET salario = salario + %s
-        WHERE email = %s
-    """
-    datos = (1500.00, "mluna@techcorp.es")
-    cursor.execute(sql, datos)
-    conexion.commit()
+    # sql = """
+    #     UPDATE empleados
+    #     SET salario = salario + %s
+    #     WHERE email = %s
+    # """
+    # datos = (1500.00, "mluna@techcorp.es")
+    # cursor.execute(sql, datos)
+    # conexion.commit()
 
-    print("---ACTUALIZACION SALARIO---")
-    print(f"Filas actualizadas: {cursor.rowcount}")
+    # print("---ACTUALIZACION SALARIO---")
+    # print(f"Filas actualizadas: {cursor.rowcount}")
 
-    sql2 = """
-        SELECT nombre, apellidos, email, salario
-        FROM empleados
-        WHERE email = %s
-    """
-    cursor.execute(sql2, ("mluna@techcorp.es",))
-    empleado = cursor.fetchone()
-
+    # sql2 = """
+    #     SELECT nombre, apellidos, email, salario
+    #     FROM empleados
+    #     WHERE email = %s
+    # """
+    # cursor.execute(sql2, ("mluna@techcorp.es",))
+    # empleado = cursor.fetchone()
     
-    if empleado:
-        print(f"Empleado: {empleado[0]} {empleado[1]} | Email: {empleado[2]} | Nuevo salario: {empleado[3]} €")
+    # if empleado:
+    #     print(f"Empleado: {empleado[0]} {empleado[1]} | Email: {empleado[2]} | Nuevo salario: {empleado[3]} €")
+
+    # Ejercicio B-5
+
+    # sql = """
+    #     UPDATE clientes
+    #     SET ciudad = %s
+    #     WHERE nombre_empresa = %s
+    # """
+    # datos = ("Cádiz", "DataSur Consulting")
+    # cursor.execute(sql, datos)
+    # conexion.commit()
+
+    # print("---CAMBIO DE CIUDAD---")
+    # print(f"Cliente: {datos[1]} | Nueva ciudad: {datos[0]} | Filas actualizadas: {cursor.rowcount}")
+
+    # Ejercicio C-6
+
+    # sql = """
+    #     DELETE FROM clientes
+    #     WHERE nombre_empresa = %s
+    # """
+    # datos = ("TechNorte S.A.",)
+    # cursor.execute(sql, datos)
+    # conexion.commit()
+
+    # print("---ELIMINAR CLIENTE---")
+    # print(f"Cliente eliminado: {datos[0]} | Filas eliminadas: {cursor.rowcount}")
+
+    # Ejercicio C-7
+
+    # sql = """
+    #     DELETE FROM empleados
+    #     WHERE email = %s
+    # """
+    # datos = ("mluna@techcorp.es",)
+    # cursor.execute(sql, datos)
+    # conexion.commit()
+
+    # print("---ELIMINAR EMPLEADO---")
+    # print(f"Empleado eliminado: {datos[0]} | Filas eliminadas: {cursor.rowcount}")
+
+    # Ejercicio D-8
+
+    # sql1 = """
+    # # CREATE TABLE IF NOT EXISTS reuniones (
+    # #     id INT AUTO_INCREMENT PRIMARY KEY,
+    # #     titulo VARCHAR(100) NOT NULL,
+    # #     fecha DATE NOT NULL,
+    # #     proyecto_id INT,
+    # #     FOREIGN KEY (proyecto_id) REFERENCES proyectos (id) ON DELETE CASCADE
+    # # ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    # # """
+    # cursor.execute(sql1)
+    # print("---CREAR TABLA REUNIONES---")
+    # print("Tabla reuniones creada")
+
+    # sql2 = """
+    #     INSERT INTO reuniones (titulo, fecha, proyecto_id)
+    #     VALUES (%s, %s, %s)
+    # """
+    # nuevas_reuniones = [
+    #   ("REUNION 1", "2026-12-05", 1),
+    #   ("REUNION 2", "2026-12-05", 3)
+    # ]
+    # cursor.executemany(sql2, nuevas_reuniones)
+    # conexion.commit()
+
+    # print("---REUNIONES INSERTADAS---")
+    # for reu in nuevas_reuniones:
+    #     print(f"Título: {reu[0]} | Fecha: {reu[1]} | Proyecto ID: {reu[2]}")
+    # print(f"Total de reuniones insertadas: {cursor.rowcount}")
+
+    # Ejercicio D-9
+    # sql1 = "ALTER TABLE reuniones ADD COLUMN sala VARCHAR(50)"
+    # cursor.execute(sql_alter)
+    # print("---MODIFICAR TABLA REUNIONES---")
+    # print("Columna 'sala' añadida correctamente.")
+
+    # sql_update = """
+    #     UPDATE reuniones
+    #     SET sala = %s
+    #     WHERE id = %s
+    # """
+    # datos = ("Sala Jerez", 1)
+    # cursor.execute(sql_update, datos)
+    # conexion.commit()
+
+    # print("---ACTUALIZAR SALA---")
+    # print(f"Filas actualizadas: {cursor.rowcount}")
+
+    # sql2 = """
+    #     SELECT id, titulo, fecha, proyecto_id, sala
+    #     FROM reuniones
+    # """
+    # cursor.execute(sql2)
+    # reuniones = cursor.fetchall()
+
+    # print("---LISTADO DE REUNIONES---")
+    # for reu in reuniones:
+    #     print(f"ID: {reu[0]} | Título: {reu[1]} | Fecha: {reu[2]} | Proyecto ID: {reu[3]} | Sala: {reu[4]}")
+
+    # Ejercicio D-10
+    sql_drop = "DROP TABLE IF EXISTS reuniones"
+    cursor.execute(sql_drop)
+    print("---LIMPIEZA FINAL---")
+    print("Tabla 'reuniones' eliminada correctamente.")
+
+    sql_del_cliente = "DELETE FROM clientes WHERE nombre_empresa = %s"
+    cursor.execute(sql_del_cliente, ("DataSur Consulting",))
+    conexion.commit()
+    print(f"Cliente 'DataSur Consulting' eliminado | Filas afectadas: {cursor.rowcount}")
+
+    sql_del_dept = "DELETE FROM departamentos WHERE nombre = %s"
+    cursor.execute(sql_del_dept, ("Soporte Técnico",))
+    conexion.commit()
+    print(f"Departamento 'Soporte Técnico' eliminado | Filas afectadas: {cursor.rowcount}")
 
 except Error as e:
   print("Error al consultar la base de datos:", e)

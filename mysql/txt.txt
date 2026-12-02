@@ -1,23 +1,30 @@
-# Ejercicio B4
-    sql = """
-      UPDATE empleados
-      SET salario = salario + %s
-      WHERE email = %s
+# Ejercicio D-9
+
+    sql_alter = "ALTER TABLE reuniones ADD COLUMN sala VARCHAR(50)"
+    cursor.execute(sql_alter)
+    print("---MODIFICAR TABLA REUNIONES---")
+    print("Columna 'sala' añadida correctamente.")
+
+    sql_update = """
+        UPDATE reuniones
+        SET sala = %s
+        WHERE id = %s
     """
-    datos = (1500.00, "mluna@techcorp.es")
-    cursor.execute(sql, datos)
+    datos = ("Sala Jerez", 1)
+    cursor.execute(sql_update, datos)
     conexion.commit()
 
-    print("---ACTUALIZACIÓN SALARIAL---")
+    print("---ACTUALIZAR SALA---")
     print(f"Filas actualizadas: {cursor.rowcount}")
 
     sql_select = """
-      SELECT nombre, apellidos, email, salario
-      FROM empleados
-      WHERE email = %s
+        SELECT id, titulo, fecha, proyecto_id, sala
+        FROM reuniones
     """
-    cursor.execute(sql_select, ("mluna@techcorp.es",))
-    empleado = cursor.fetchone()
+    cursor.execute(sql_select)
+    reuniones = cursor.fetchall()
 
-    if empleado:
-      print(f"Empleado: {empleado[0]} {empleado[1]} | Email: {empleado[2]} | Nuevo salario: {empleado[3]} €")
+    print("---LISTADO DE REUNIONES---")
+    for reu in reuniones:
+        print(f"ID: {reu[0]} | Título: {reu[1]} | Fecha: {reu[2]} | Proyecto ID: {reu[3]} | Sala: {reu[4]}")
+```[cite: 4, 5]
